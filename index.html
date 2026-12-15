@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b101c">
+  <title>Trading Dashboard — Coming Soon</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; min-height: 100vh; color: #f1f5ff; background: #0b101c; }
+    .page { min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; position: relative; overflow: hidden; isolation: isolate; }
+    .page::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 28%, #18365a 0%, transparent 53%), linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: auto, 48px 48px, 48px 48px; }
+    main { width: min(100%, 700px); text-align: center; }
+    .mark { width: 58px; height: 58px; margin: 0 auto 28px; display: grid; place-items: center; border: 1px solid #49678d; border-radius: 18px; background: #172840; box-shadow: 0 8px 40px #4387ff20; }
+    .status { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid #355578; border-radius: 100px; background: #122238; color: #b9d5ff; font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #68a7ff; box-shadow: 0 0 12px #68a7ff90; }
+    h1 { margin: 20px 0 12px; font-size: clamp(40px, 8vw, 76px); line-height: 1.04; letter-spacing: -.055em; font-weight: 750; }
+    .description { margin: 0 auto; max-width: 440px; color: #aab9cf; font-size: clamp(16px, 2.5vw, 19px); line-height: 1.6; }
+    .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 38px auto 0; max-width: 560px; }
+    .unit { min-width: 0; padding: 22px 4px 17px; border: 1px solid #2c405b; border-radius: 16px; background: linear-gradient(150deg, #1a2b43, #111c2d); }
+    .number { display: block; font-variant-numeric: tabular-nums; font-size: clamp(28px, 6vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -.045em; }
+    .label { display: block; margin-top: 8px; color: #9aabc3; font-size: clamp(10px, 2vw, 12px); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .foot { margin-top: 25px; color: #90a2bd; font-size: 13px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 420px) { .countdown { gap: 6px; } .unit { border-radius: 11px; padding: 16px 2px 13px; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <div class="mark" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+          <path d="M5 25 L12 17 L18 21 L29 8" stroke="#78b1ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 8 H29 V14" stroke="#78b1ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="status"><span class="dot"></span><span id="status">Coming soon</span></div>
+      <h1>Trading Dashboard</h1>
+      <p class="description" id="description">We're preparing the dashboard. The countdown to launch is on.</p>
+      <section class="countdown" id="countdown" aria-label="Time remaining until launch">
+        <div class="unit"><span class="number" id="days">14</span><span class="label">Days</span></div>
+        <div class="unit"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+        <div class="unit"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
+        <div class="unit"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+      </section>
+      <p class="foot">Target launch <time datetime="2026-12-29T06:20:32Z" id="launch-date">December 29, 2026</time></p>
+    </main>
+  </div>
+  <script>
+    const launch = Date.parse("2026-12-29T06:20:32Z");
+    const fields = ["days", "hours", "minutes", "seconds"].map(id => document.getElementById(id));
+    document.getElementById("launch-date").textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeStyle: "short" }).format(new Date(launch));
+    let timer;
+    function updateCountdown() {
+      const remaining = Math.max(0, Math.ceil((launch - Date.now()) / 1000));
+      const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
+      fields.forEach((field, i) => { field.textContent = String(values[i]).padStart(2, "0"); });
+      if (remaining === 0) {
+        clearInterval(timer);
+        document.getElementById("status").textContent = "Launch day";
+        document.getElementById("description").textContent = "The countdown has ended. Stay tuned for the dashboard.";
+      }
+    }
+    timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
