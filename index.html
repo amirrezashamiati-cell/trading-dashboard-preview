@@ -3,67 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b101c">
-  <title>Trading Dashboard — Coming Soon</title>
+  <meta name="theme-color" content="#101110">
+  <meta name="description" content="OGLFM. A new perspective on market research. Explore, test and refine with evidence. Launching January 1, 2027.">
+  <title>OGLFM — The next leap</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-3%20-3%20106%20106%22%20fill-rule%3D%22evenodd%22%20%3E%0A%3Cpath%20fill%3D%22%23E4CEAE%22%20d%3D%22M0.0%2029.0L25.85461%2029.0C16.40269%2039.86763%2015.37584%2055.71066%2023.34582%2067.70747C31.3158%2079.70429%2046.31841%2084.89828%2060.0%2080.39737L60.0%20100.0L0.0%20100.0L0.0%2029.0Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23E4CEAE%22%20d%3D%22M100.0%2071.0L74.1454%2071.0C83.5973%2060.1324%2084.6242%2044.2893%2076.6542%2032.2925C68.6842%2020.2957%2053.6816%2015.1017%2040.0%2019.6026L40.0%200.0L100.0%200.0L100.0%2071.0Z%22%2F%3E%0A%3C%2Fsvg%3E">
   <style>
-    * { box-sizing: border-box; }
-    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { margin: 0; min-height: 100vh; color: #f1f5ff; background: #0b101c; }
-    .page { min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; position: relative; overflow: hidden; isolation: isolate; }
-    .page::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 28%, #18365a 0%, transparent 53%), linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: auto, 48px 48px, 48px 48px; }
-    main { width: min(100%, 700px); text-align: center; }
-    .mark { width: 58px; height: 58px; margin: 0 auto 28px; display: grid; place-items: center; border: 1px solid #49678d; border-radius: 18px; background: #172840; box-shadow: 0 8px 40px #4387ff20; }
-    .status { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid #355578; border-radius: 100px; background: #122238; color: #b9d5ff; font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #68a7ff; box-shadow: 0 0 12px #68a7ff90; }
-    h1 { margin: 20px 0 12px; font-size: clamp(40px, 8vw, 76px); line-height: 1.04; letter-spacing: -.055em; font-weight: 750; }
-    .description { margin: 0 auto; max-width: 440px; color: #aab9cf; font-size: clamp(16px, 2.5vw, 19px); line-height: 1.6; }
-    .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 38px auto 0; max-width: 560px; }
-    .unit { min-width: 0; padding: 22px 4px 17px; border: 1px solid #2c405b; border-radius: 16px; background: linear-gradient(150deg, #1a2b43, #111c2d); }
-    .number { display: block; font-variant-numeric: tabular-nums; font-size: clamp(28px, 6vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -.045em; }
-    .label { display: block; margin-top: 8px; color: #9aabc3; font-size: clamp(10px, 2vw, 12px); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-    .foot { margin-top: 25px; color: #90a2bd; font-size: 13px; }
-    [hidden] { display: none !important; }
-    @media (max-width: 420px) { .countdown { gap: 6px; } .unit { border-radius: 11px; padding: 16px 2px 13px; } }
+    :root{color-scheme:dark;--black:#101110;--cream:#f1eee8;--gold:#dcc7a5;--muted:#b7b2a7;--line:#c9b18b25;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--cream);background:var(--black);min-width:0}
+    [hidden]{display:none!important}
+    a{color:inherit}
+    .page{position:relative;isolation:isolate;overflow:hidden;padding:0 clamp(22px,6.1vw,104px);max-width:1800px;margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+    .page:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 30%,#82705213 0%,transparent 42%),linear-gradient(180deg,#0d0e0d 0%,#121311 72%,#101110 100%)}
+    header{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0}
+    .brand{display:flex;align-items:center;gap:13px;font-size:23px;font-weight:450;letter-spacing:.13em;white-space:nowrap}
+    .brand svg{width:clamp(142px,13vw,191px);height:auto;display:block}
+    .meta,.eyebrow,.coordinate,.caption,.footer-label{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;font-size:11px;line-height:1.55}
+    .meta{color:var(--muted);text-align:right}
+    main{flex:1;display:grid;align-content:center;gap:0}
+    .hero{position:relative;display:grid;grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);align-items:center;min-height:clamp(440px,54vw,590px);padding:36px 0 28px}
+    .copy{position:relative;z-index:2;padding:25px 0 30px}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);margin:0 0 24px}
+    .eyebrow:before{content:"";display:inline-block;width:25px;height:1px;background:var(--gold)}
+    h1{font-size:clamp(47px,6.9vw,112px);font-weight:500;line-height:.98;letter-spacing:-.067em;margin:0;max-width:800px;text-wrap:balance}
+    h1 span{display:block;color:var(--gold)}
+    .description{font-size:clamp(16px,1.55vw,21px);line-height:1.58;color:var(--muted);max-width:490px;margin:29px 0 0;letter-spacing:-.012em}
+    .principles{display:flex;flex-wrap:wrap;gap:12px 19px;margin:33px 0 0;padding:0;list-style:none;color:var(--cream);font-family:var(--mono);letter-spacing:.09em;font-size:10px;text-transform:uppercase}
+    .principles li+li:before{content:"/";color:#827663;margin-right:18px}
+    .art{position:relative;align-self:stretch;min-height:440px;margin-left:-40px;display:grid;place-items:center}
+    .hero-art{position:absolute;width:118%;max-width:800px;min-width:0;height:auto;right:-11%;top:50%;transform:translateY(-50%);animation:reveal 2.8s cubic-bezier(.15,.7,.2,1) both}
+    @keyframes reveal{from{opacity:0;transform:translateY(-48%) scale(.985)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+    .art-label{position:absolute;right:0;bottom:3%;display:flex;align-items:center;gap:10px;color:#b1a38c;font-family:var(--mono);letter-spacing:.1em;font-size:10px}
+    .art-label:before{content:"";width:20px;height:1px;background:#a19073}
+    .launch{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:30px;align-items:center;padding:27px 0 31px}
+    .launch .eyebrow{font-size:10px;margin-bottom:12px}
+    .status-dot{height:6px;width:6px;border-radius:50%;background:#c9b38e;box-shadow:0 0 12px #c9b38e70;flex:none}
+    .launch .eyebrow:before{display:none}
+    .date{font-size:clamp(25px,2.7vw,34px);line-height:1.1;letter-spacing:-.05em;font-weight:500;margin:0}
+    .caption{color:var(--muted);margin:7px 0 0;font-size:10px;letter-spacing:.04em}
+    .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:0;margin:0}
+    .unit{border-left:1px solid var(--line);padding-left:clamp(12px,2.7vw,40px);min-width:0}
+    .number{display:block;font-variant-numeric:tabular-nums;font-weight:400;font-size:clamp(40px,6vw,84px);line-height:1;color:var(--gold);letter-spacing:-.065em}
+    .label{display:block;margin-top:12px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase}
+    .local{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+    .local time{color:var(--cream)}
+    footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:23px 0}
+    .footer-label{color:var(--muted);font-size:10px;letter-spacing:.08em}
+    .footer-label span{color:var(--gold)}
+    @media(min-width:1500px){.hero{min-height:clamp(570px,37vw,700px)}}
+    @media(max-width:850px){
+      header{padding:18px 0}.brand{font-size:20px}.brand svg{width:145px;height:auto}
+      main{align-content:start;grid-template-columns:minmax(0,1fr)}.hero{display:contents}.copy{grid-row:1;padding:36px 0 30px}
+      h1{font-size:clamp(48px,10.2vw,82px);max-width:720px}
+      .description{margin-top:20px}.principles{margin-top:23px}
+      .art{grid-row:3;height:clamp(245px,60vw,430px);min-height:0;position:relative;margin:0}
+      .hero-art{width:100%;max-width:570px;right:50%;transform:translate(50%,-50%);animation:none}
+      .art-label{bottom:4%;right:2px}
+      .launch{grid-row:2;grid-template-columns:1fr;gap:24px;padding-top:23px}.unit:first-child{border-left:0;padding-left:0}
+      .number{font-size:clamp(39px,8.5vw,70px)}.unit{padding-left:clamp(8px,2.2vw,23px)}
+      .label{font-size:10px;letter-spacing:.06em;margin-top:8px}
+    }
+    @media(max-width:380px){.brand{font-size:17px;gap:9px}.meta{font-size:9px}.eyebrow{font-size:10px;letter-spacing:.08em}.principles{gap:9px;font-size:9px}.principles li+li:before{margin-right:9px}.number{font-size:35px}.label{font-size:9px}.art-label{font-size:9px}.footer-label{font-size:9px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
   <div class="page">
+    <header>
+      <div class="brand" role="img" aria-label="OGLFM"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 462 102" fill-rule="evenodd" aria-hidden="true">
+<path fill="#E4CEAE" d="M0.0 29.0L25.85461 29.0C16.40269 39.86763 15.37584 55.71066 23.34582 67.70747C31.3158 79.70429 46.31841 84.89828 60.0 80.39737L60.0 100.0L0.0 100.0L0.0 29.0Z"/>
+<path fill="#E4CEAE" d="M100.0 71.0L74.1454 71.0C83.5973 60.1324 84.6242 44.2893 76.6542 32.2925C68.6842 20.2957 53.6816 15.1017 40.0 19.6026L40.0 0.0L100.0 0.0L100.0 71.0Z"/>
+<path fill="#F3F1EC" d="M200.935 50.0C200.935 67.6333 186.7778 81.928 169.314 81.928C151.8502 81.928 137.693 67.6333 137.693 50.0C137.693 32.3667 151.8502 18.072 169.314 18.072C186.7778 18.072 200.935 32.3667 200.935 50.0ZM192.339 50.0C192.339 63.1572 182.0304 73.8232 169.314 73.8232C156.5976 73.8232 146.289 63.1572 146.289 50.0C146.289 36.8428 156.5976 26.1768 169.314 26.1768C182.0304 26.1768 192.339 36.8428 192.339 50.0Z"/>
+<path fill="#F3F1EC" d="M270.624 34.036L263.256 38.334C258.958 30.352 251.59 26.054 241.766 26.054C228.258 26.054 218.434 36.492 218.434 50.0C218.434 63.508 228.258 73.946 241.766 73.946C250.362 73.946 257.73 70.262 262.642 64.122L262.642 55.526L244.836 55.526L244.836 47.544L271.238 47.544L271.238 67.192C265.098 76.402 254.66 81.928 241.766 81.928C223.346 81.928 209.838 68.42 209.838 50.0C209.838 31.58 223.346 18.072 241.766 18.072C254.66 18.072 265.098 24.212 270.624 34.036Z"/>
+<path fill="#F3F1EC" d="M284.746 19.3L293.342 19.3L293.342 72.718L327.726 72.718L327.726 80.7L284.746 80.7L284.746 19.3Z"/>
+<path fill="#F3F1EC" d="M338.164 19.3L382.986 19.3L382.986 27.282L346.76 27.282L346.76 46.93L376.846 46.93L376.846 54.912L346.76 54.912L346.76 80.7L338.164 80.7L338.164 19.3Z"/>
+<path fill="#F3F1EC" d="M393.424 80.7L393.424 19.3L402.02 19.3L426.58 63.508L451.14 19.3L459.736 19.3L459.736 80.7L451.14 80.7L451.14 35.264L428.422 75.788L424.738 75.788L402.02 35.264L402.02 80.7L393.424 80.7Z"/>
+</svg></div>
+      <div class="meta">MARKET RESEARCH<br>EST. 2027</div>
+    </header>
     <main>
-      <div class="mark" aria-hidden="true">
-        <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
-          <path d="M5 25 L12 17 L18 21 L29 8" stroke="#78b1ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M23 8 H29 V14" stroke="#78b1ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="status"><span class="dot"></span><span id="status">Coming soon</span></div>
-      <h1>Trading Dashboard</h1>
-      <p class="description" id="description">We're preparing the dashboard. The countdown to launch is on.</p>
-      <section class="countdown" id="countdown" aria-label="Time remaining until launch">
-        <div class="unit"><span class="number" id="days">14</span><span class="label">Days</span></div>
-        <div class="unit"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
-        <div class="unit"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
-        <div class="unit"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+      <section class="hero" aria-labelledby="headline">
+        <div class="copy">
+          <p class="eyebrow">One giant leap for mankind</p>
+          <h1 id="headline">A new perspective<span>on the markets.</span></h1>
+          <p class="description" id="description">A platform for systematic market research. Explore multiple markets, test strategies against historical data, and refine ideas with evidence.</p>
+          <ul class="principles" aria-label="Research principles"><li>Observe</li><li>Test</li><li>Refine</li></ul>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg class="hero-art" viewBox="0 0 720 610" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="aura" cx="50%" cy="50%" r="50%"><stop stop-color="#aa8d64" stop-opacity=".16"/><stop offset="1" stop-color="#aa8d64" stop-opacity="0"/></radialGradient>
+              <radialGradient id="moon" cx="23%" cy="23%" r="84%"><stop stop-color="#b5a68e"/><stop offset=".26" stop-color="#736856"/><stop offset=".52" stop-color="#393831"/><stop offset=".78" stop-color="#1b1d1b"/><stop offset="1" stop-color="#101110"/></radialGradient>
+              <linearGradient id="cut" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eadcc0"/><stop offset=".5" stop-color="#96815e"/><stop offset="1" stop-color="#3b372d"/></linearGradient>
+              <linearGradient id="rim" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e4d3ad" stop-opacity=".75"/><stop offset=".8" stop-color="#6e603e" stop-opacity=".08"/></linearGradient>
+              <clipPath id="disc"><circle cx="374" cy="299" r="209"/></clipPath>
+              <filter id="shadow" x="-30%" y="-30%" width="180%" height="180%"><feDropShadow dx="12" dy="18" stdDeviation="13" flood-color="#000000" flood-opacity=".5"/></filter>
+              <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" stroke="#d8c6a1" stroke-opacity=".055" stroke-width="1"/></pattern>
+            </defs>
+            <circle cx="374" cy="300" r="285" fill="url(#aura)"/>
+            <rect x="44" y="27" width="630" height="552" fill="url(#grid)" opacity=".8"/>
+            <g stroke="#cdb38c" stroke-opacity=".17">
+              <circle cx="374" cy="299" r="259" stroke-dasharray="2 12"/><circle cx="374" cy="299" r="240"/>
+              <path d="M374 25v40m0 468v39M98 299h36m482 0h38M197 122l24 24m305 305 24 24"/>
+              <path d="M107 463H612M107 130H612" stroke-opacity=".10"/>
+            </g>
+            <circle cx="374" cy="299" r="209" fill="url(#moon)" stroke="url(#rim)" stroke-width="1.5"/>
+            <g clip-path="url(#disc)" stroke="#d7c8ac" stroke-width="1.1" fill="none"><path d="M 110 172.0 L 127 179.56 L 144 178.50 L 161 173.95 L 178 165.69 L 195 156.19 L 212 149.25 L 229 147.63 L 246 151.38 L 263 157.85 L 280 163.50 L 297 166.19 L 314 166.40 L 331 166.67 L 348 169.58 L 365 175.69 L 382 182.94 L 399 187.84 L 416 187.78 L 433 182.76 L 450 175.49 L 467 169.74 L 484 167.95 L 501 169.82 L 518 172.80 L 535 173.96 L 552 172.16 L 569 168.90 L 586 167.22 L 603 169.57 L 620 175.94 L 637 183.62" opacity="0.10"/>
+<path d="M 110 191.0 L 127 192.74 L 144 190.04 L 161 183.99 L 178 175.81 L 195 168.84 L 212 166.39 L 229 169.67 L 246 176.94 L 263 184.59 L 280 189.45 L 297 190.67 L 314 190.05 L 331 190.49 L 348 193.80 L 365 199.27 L 382 204.00 L 399 204.90 L 416 200.81 L 433 193.47 L 450 186.51 L 467 183.24 L 484 184.65 L 501 188.90 L 518 192.77 L 535 193.90 L 552 192.40 L 569 190.64 L 586 191.51 L 603 196.19 L 620 203.13 L 637 208.81" opacity="0.13"/>
+<path d="M 110 210.0 L 127 205.58 L 144 202.14 L 161 196.11 L 178 189.88 L 195 186.85 L 212 189.22 L 229 196.36 L 246 205.14 L 263 211.81 L 280 214.28 L 297 213.26 L 314 211.54 L 331 211.86 L 348 214.92 L 365 218.87 L 382 220.60 L 399 218.00 L 416 211.56 L 433 204.31 L 450 199.95 L 467 200.60 L 484 205.47 L 501 211.54 L 518 215.56 L 535 216.22 L 552 214.87 L 569 214.34 L 586 216.82 L 603 222.06 L 620 227.36 L 637 229.19" opacity="0.16"/>
+<path d="M 110 229.0 L 127 220.13 L 144 216.83 L 161 212.08 L 178 208.90 L 195 210.09 L 212 216.27 L 229 225.19 L 246 233.03 L 263 236.75 L 280 235.84 L 297 232.50 L 314 229.97 L 331 230.28 L 348 232.89 L 365 235.15 L 382 234.33 L 399 229.65 L 416 223.09 L 433 218.24 L 450 218.03 L 467 222.88 L 484 230.38 L 501 236.90 L 518 239.88 L 535 239.38 L 552 237.76 L 569 237.81 L 586 240.63 L 603 244.67 L 620 246.71 L 637 243.99" opacity="0.16"/>
+<path d="M 110 248.0 L 127 237.70 L 144 235.06 L 161 232.23 L 178 232.24 L 195 236.79 L 212 244.82 L 229 253.01 L 246 257.73 L 263 257.34 L 280 253.08 L 297 248.21 L 314 245.75 L 331 246.58 L 348 248.94 L 365 249.92 L 382 247.61 L 399 242.68 L 416 238.08 L 433 237.15 L 450 241.41 L 467 249.46 L 484 257.77 L 501 262.92 L 518 263.62 L 535 261.34 L 552 259.06 L 569 259.02 L 586 261.06 L 603 262.71 L 620 260.92 L 637 254.26" opacity="0.12"/>
+<path d="M 110 267.0 L 127 258.34 L 144 256.40 L 161 255.44 L 178 257.94 L 195 264.19 L 212 271.77 L 229 277.06 L 246 277.42 L 263 273.00 L 280 266.54 L 297 261.65 L 314 260.48 L 331 262.49 L 348 265.02 L 365 265.39 L 382 262.85 L 399 259.29 L 416 257.96 L 433 261.25 L 450 268.94 L 467 278.14 L 484 284.99 L 501 287.04 L 518 284.62 L 535 280.39 L 552 277.40 L 569 276.89 L 586 277.55 L 603 276.48 L 620 271.39 L 637 262.48" opacity="0.10"/>
+<path d="M 110 286.0 L 127 280.89 L 144 279.32 L 161 279.66 L 178 283.44 L 195 289.52 L 212 294.73 L 229 295.90 L 246 291.99 L 263 284.86 L 280 278.18 L 297 275.09 L 314 276.34 L 331 280.00 L 348 283.00 L 365 283.33 L 382 281.54 L 399 280.28 L 416 282.44 L 433 288.99 L 450 298.04 L 467 305.88 L 484 309.20 L 501 307.10 L 518 301.54 L 535 295.86 L 552 292.57 L 569 291.69 L 586 290.97 L 603 287.67 L 620 280.71 L 637 271.74" opacity="0.13"/>
+<path d="M 110 305.0 L 127 303.40 L 144 301.76 L 161 302.70 L 178 306.50 L 195 310.94 L 212 312.74 L 229 309.87 L 246 303.05 L 263 295.45 L 280 290.79 L 297 291.03 L 314 295.27 L 331 300.54 L 348 303.89 L 365 304.40 L 382 303.76 L 399 304.87 L 416 309.69 L 433 317.61 L 450 325.54 L 467 329.80 L 484 328.39 L 501 322.20 L 518 314.43 L 535 308.45 L 552 305.67 L 569 304.86 L 586 303.25 L 603 298.76 L 620 291.68 L 637 284.74" opacity="0.17"/>
+<path d="M 110 324.0 L 127 323.95 L 144 322.04 L 161 323.06 L 178 326.04 L 195 328.13 L 212 326.60 L 229 320.96 L 246 313.45 L 263 307.82 L 280 307.00 L 297 311.26 L 314 318.19 L 331 324.32 L 348 327.44 L 365 327.92 L 382 328.25 L 399 331.04 L 416 336.98 L 433 344.06 L 450 348.73 L 467 348.16 L 484 342.08 L 501 333.05 L 518 324.81 L 535 320.01 L 552 318.66 L 569 318.45 L 586 316.61 L 603 312.09 L 620 306.42 L 637 302.84" opacity="0.15"/>
+<path d="M 110 343.0 L 127 341.46 L 144 339.50 L 161 340.48 L 178 342.38 L 195 342.26 L 212 338.48 L 229 332.07 L 246 326.28 L 263 324.56 L 280 328.36 L 297 336.17 L 314 344.54 L 331 350.22 L 348 352.23 L 365 352.18 L 382 352.92 L 399 356.30 L 416 361.65 L 433 366.06 L 450 366.29 L 467 360.95 L 484 351.59 L 501 341.83 L 518 335.17 L 535 332.93 L 552 333.63 L 569 334.31 L 586 332.72 L 603 329.02 L 620 325.68 L 637 325.75" opacity="0.11"/>
+<path d="M 110 362.0 L 127 356.09 L 144 354.75 L 161 355.98 L 178 357.09 L 195 355.58 L 212 351.15 L 229 346.07 L 246 343.84 L 263 346.85 L 280 354.73 L 297 364.51 L 314 372.39 L 331 376.12 L 348 376.16 L 365 375.11 L 382 375.68 L 399 378.59 L 416 382.02 L 433 382.80 L 450 378.65 L 467 369.91 L 484 359.56 L 501 351.50 L 518 348.19 L 535 349.25 L 552 351.99 L 569 353.36 L 586 352.10 L 603 349.55 L 620 348.63 L 637 351.65" opacity="0.10"/>
+<path d="M 110 381.0 L 127 369.33 L 144 369.48 L 161 371.44 L 178 372.30 L 195 370.48 L 212 366.97 L 229 364.78 L 246 366.88 L 263 374.07 L 280 384.29 L 297 393.72 L 314 399.10 L 331 399.65 L 348 397.30 L 365 395.14 L 382 395.20 L 399 397.00 L 416 397.93 L 433 395.18 L 450 387.88 L 467 377.97 L 484 369.20 L 501 364.83 L 518 365.72 L 535 369.85 L 552 373.85 L 569 375.21 L 586 373.95 L 603 372.38 L 620 373.31 L 637 377.90" opacity="0.14"/>
+<path d="M 110 400.0 L 127 383.43 L 144 385.78 L 161 388.80 L 178 389.89 L 195 388.65 L 212 387.13 L 229 388.42 L 246 394.34 L 263 404.00 L 280 414.08 L 297 420.79 L 314 422.16 L 331 419.10 L 348 414.65 L 365 411.79 L 382 411.47 L 399 412.05 L 416 410.67 L 433 405.41 L 450 396.92 L 467 388.28 L 484 383.13 L 501 383.41 L 518 388.15 L 535 394.12 L 552 397.97 L 569 398.33 L 586 396.54 L 603 395.47 L 620 397.35 L 637 402.01" opacity="0.17"/>
+<path d="M 110 419.0 L 127 400.59 L 144 405.29 L 161 409.27 L 178 410.73 L 195 410.50 L 212 411.26 L 229 415.57 L 246 423.78 L 263 433.52 L 280 440.99 L 297 443.28 L 314 440.15 L 331 434.09 L 348 428.59 L 365 425.91 L 382 425.68 L 399 425.41 L 416 422.49 L 433 416.24 L 450 408.62 L 467 403.14 L 484 402.58 L 501 407.12 L 518 414.18 L 535 420.04 L 552 422.13 L 569 420.58 L 586 417.86 L 603 416.89 L 620 418.90 L 637 422.48" opacity="0.15"/>
+<path d="M 110 438.0 L 127 422.09 L 144 428.55 L 161 432.85 L 178 434.39 L 195 435.05 L 212 437.65 L 229 443.73 L 246 452.15 L 263 459.64 L 280 462.76 L 297 460.12 L 314 453.28 L 331 445.76 L 348 440.80 L 365 439.37 L 382 439.80 L 399 439.22 L 416 435.72 L 433 429.95 L 450 424.75 L 467 423.31 L 484 426.96 L 501 434.13 L 518 441.25 L 535 444.91 L 552 443.99 L 569 440.14 L 586 436.52 L 603 435.56 L 620 437.25 L 637 439.26" opacity="0.11"/>
+<path d="M 110 457.0 L 127 447.78 L 144 454.68 L 161 458.27 L 178 459.29 L 195 460.37 L 212 463.92 L 229 470.19 L 246 476.88 L 263 480.51 L 280 478.76 L 297 472.04 L 314 463.36 L 331 456.49 L 348 453.66 L 365 454.32 L 382 455.76 L 399 455.24 L 416 451.94 L 433 447.66 L 450 445.52 L 467 447.77 L 484 454.08 L 501 461.52 L 518 466.34 L 535 466.28 L 552 461.92 L 569 456.17 L 586 452.28 L 603 451.66 L 620 453.08 L 637 453.69" opacity="0.11"/>
+<path d="M 110 476.0 L 127 475.99 L 144 481.65 L 161 483.44 L 178 483.37 L 195 484.33 L 212 487.87 L 229 492.98 L 246 496.66 L 263 495.99 L 280 490.18 L 297 481.34 L 314 473.24 L 331 469.06 L 348 469.46 L 365 472.40 L 382 474.69 L 399 474.22 L 416 471.44 L 433 468.95 L 450 469.55 L 467 474.16 L 484 480.92 L 501 486.26 L 518 487.09 L 535 482.82 L 552 475.68 L 569 469.26 L 586 466.20 L 603 466.56 L 620 468.08 L 637 467.94" opacity="0.15"/>
+<path d="M 110 495.0 L 127 504.09 L 144 506.94 L 161 506.24 L 178 504.87 L 195 505.43 L 212 508.32 L 229 511.49 L 246 511.86 L 263 507.60 L 280 499.61 L 297 491.15 L 314 485.89 L 331 485.68 L 348 489.45 L 365 494.05 L 382 496.42 L 399 495.59 L 416 493.19 L 433 492.16 L 450 494.48 L 467 499.61 L 484 504.66 L 501 506.20 L 518 502.53 L 535 494.87 L 552 486.63 L 569 481.29 L 586 480.28 L 603 482.26 L 620 484.31 L 637 484.14" opacity="0.17"/>
+<path d="M 110 514.0 L 127 529.32 L 144 528.53 L 161 525.36 L 178 523.04 L 195 523.34 L 212 525.45 L 229 526.61 L 246 524.28 L 263 518.03 L 280 510.16 L 297 504.34 L 314 503.34 L 331 507.23 L 348 513.40 L 365 518.26 L 382 519.57 L 399 517.73 L 416 515.31 L 433 515.06 L 450 517.80 L 467 521.75 L 484 523.61 L 501 520.86 L 518 513.53 L 535 504.39 L 552 497.27 L 569 494.77 L 586 496.72 L 603 500.58 L 620 503.32 L 637 503.59" opacity="0.14"/>
+              <g opacity=".24">
+                <ellipse cx="273" cy="221" rx="39" ry="25" transform="rotate(-24 273 221)" fill="#302d26" stroke="#d6bc8e"/>
+                <ellipse cx="474" cy="334" rx="57" ry="34" transform="rotate(18 474 334)" fill="#272920" stroke="#c6ad81"/>
+                <ellipse cx="330" cy="406" rx="23" ry="15" transform="rotate(-19 330 406)" fill="#25261f" stroke="#c6ad81"/>
+              </g>
+              <path d="M193 158Q300 286 566 443" stroke="#f0ddba" stroke-opacity=".09" stroke-width="39"/>
+            </g>
+            <!-- Two architectural planar elements form a stepped lunar aperture. -->
+            <g filter="url(#shadow)">
+              <path d="M375 121h197v174h-24V145H375z" fill="#665b46" opacity=".8"/>
+              <path d="M375 121h197v174H534v-31H425a126 126 0 0 0-50-109z" fill="url(#cut)" fill-opacity=".92"/>
+              <path d="M176 340h31v143h195v22H176z" fill="#554a36" opacity=".85"/>
+              <path d="M176 340h38v25h108a126 126 0 0 0 80 110v30H176z" fill="url(#cut)" fill-opacity=".88"/>
+              <path d="M375 121h197v174M176 340v165h226" stroke="#ead9b7" stroke-opacity=".65" stroke-width="1.4"/>
+              <path d="M572 121l9 9v174l-9-9M176 505l9 9h216l-9-9" fill="#897655" stroke="#cfb38a" stroke-opacity=".25"/>
+            </g>
+            <g font-family="ui-monospace,monospace" font-size="9" letter-spacing="1.8" fill="#c6b28f" opacity=".64"><text x="89" y="76">OGLFM / 01</text><text x="615" y="549" text-anchor="end">01.01.27</text></g>
+          </svg>
+          <div class="art-label">A different vantage point</div>
+        </div>
       </section>
-      <p class="foot">Target launch <time datetime="2027-01-01T15:30:00Z" id="launch-date">January 1, 2027</time></p>
+      <section class="launch" aria-labelledby="launch-title">
+        <div class="launch-info">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span id="status" role="status">Launch countdown</span></p>
+          <h2 class="date" id="launch-title"><time datetime="2027-01-01T15:30:00Z">01 January 2027</time></h2>
+          <p class="caption">15:30 UTC · Target launch</p>
+          <p class="local" hidden id="local-time">Your local time: <time datetime="2027-01-01T15:30:00Z" id="local-date"></time></p>
+        </div>
+        <div class="countdown" id="countdown" role="timer" aria-label="Time remaining until launch" aria-live="off">
+          <div class="unit"><span class="number" id="days">--</span><span class="label">Days</span></div>
+          <div class="unit"><span class="number" id="hours">--</span><span class="label">Hours</span></div>
+          <div class="unit"><span class="number" id="minutes">--</span><span class="label">Minutes</span></div>
+          <div class="unit"><span class="number" id="seconds">--</span><span class="label">Seconds</span></div>
+        </div>
+        <noscript><p class="local">The launch is scheduled for January 1, 2027 at 15:30 UTC. Enable JavaScript for the live countdown.</p></noscript>
+      </section>
     </main>
+    <footer>
+      <span class="footer-label">OGLFM <span>·</span> 2027</span>
+      <span class="footer-label">Precision through research</span>
+    </footer>
   </div>
   <script>
-    const launch = Date.parse("2027-01-01T15:30:00Z");
-    const fields = ["days", "hours", "minutes", "seconds"].map(id => document.getElementById(id));
-    document.getElementById("launch-date").textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeStyle: "short" }).format(new Date(launch));
-    let timer;
-    function updateCountdown() {
-      const remaining = Math.max(0, Math.ceil((launch - Date.now()) / 1000));
-      const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
-      fields.forEach((field, i) => { field.textContent = String(values[i]).padStart(2, "0"); });
-      if (remaining === 0) {
-        clearInterval(timer);
-        document.getElementById("status").textContent = "Launch day";
-        document.getElementById("description").textContent = "The countdown has ended. Stay tuned for the dashboard.";
+    (() => {
+      const launch = Date.parse("2027-01-01T15:30:00Z");
+      const fields = ["days", "hours", "minutes", "seconds"].map(id => document.getElementById(id));
+      const local = document.getElementById("local-date");
+      local.textContent = new Intl.DateTimeFormat(undefined, { month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short" }).format(new Date(launch));
+      document.getElementById("local-time").hidden = false;
+      let timer;
+      function updateCountdown() {
+        const remaining = Math.max(0, Math.ceil((launch - Date.now()) / 1000));
+        const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
+        fields.forEach((field, i) => {
+          const value = String(values[i]).padStart(2, "0");
+          if (field.textContent !== value) field.textContent = value;
+        });
+        if (remaining === 0) {
+          window.clearInterval(timer);
+          document.getElementById("status").textContent = "Launch day";
+          document.getElementById("description").textContent = "The countdown has ended. Stay tuned for more from OGLFM.";
+        }
       }
-    }
-    timer = setInterval(updateCountdown, 1000);
-    updateCountdown();
+      timer = window.setInterval(updateCountdown, 1000);
+      updateCountdown();
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) updateCountdown(); });
+    })();
   </script>
 </body>
 </html>
