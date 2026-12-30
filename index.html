@@ -64,6 +64,29 @@
       .label{font-size:10px;letter-spacing:.06em;margin-top:8px}
     }
     @media(max-width:380px){.brand{font-size:17px;gap:9px}.meta{font-size:9px}.eyebrow{font-size:10px;letter-spacing:.08em}.principles{gap:9px;font-size:9px}.principles li+li:before{margin-right:9px}.number{font-size:35px}.label{font-size:9px}.art-label{font-size:9px}.footer-label{font-size:9px}}
+    /* Phone layout: keep the complete signature art and launch clock in one composed view. */
+    @media(max-width:600px){
+      .page{padding-inline:clamp(18px,5.5vw,28px);min-height:100svh}
+      header{padding:14px 0;gap:12px}.brand svg{width:clamp(118px,35vw,154px)}.meta{font-size:9px;letter-spacing:.08em}
+      main{align-content:center;gap:0;min-width:0}
+      .copy{grid-row:1;padding:25px 0 0}.eyebrow{margin-bottom:13px;font-size:10px;letter-spacing:.09em;gap:9px}.eyebrow:before{width:20px}
+      h1{font-size:clamp(32px,9.85vw,58px);letter-spacing:-.06em;line-height:1.04;text-wrap:initial;max-width:none}
+      .description{font-size:clamp(14px,3.8vw,17px);line-height:1.48;margin:15px 0 0;max-width:38ch}
+      .principles{margin:17px 0 0;gap:8px 13px;font-size:9px;letter-spacing:.09em}.principles li+li:before{margin-right:12px}
+      .art{grid-row:2;min-height:0;height:auto;margin:2px 0 2px;overflow:visible}
+      .hero-art{position:relative;inset:auto;transform:none;width:min(100%,282px);max-width:none;display:block;margin:auto;animation:none}
+      .art-label{right:1px;bottom:7px;font-size:9px;gap:6px}.art-label:before{width:13px}
+      .launch{grid-row:3;gap:16px;padding:17px 0 19px}.launch .eyebrow{margin-bottom:8px;font-size:9px}.date{font-size:26px}.caption{font-size:9px;margin-top:5px}.local{font-size:11px;margin-top:6px;line-height:1.45}
+      .countdown{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.unit{padding:0 6px;text-align:center}.unit:first-child{padding-left:0}.unit:last-child{padding-right:0}
+      .number{font-size:clamp(31px,9.5vw,49px);line-height:1;letter-spacing:-.055em}.label{margin-top:7px;font-size:9px;letter-spacing:.025em}
+      footer{padding:15px 0;gap:10px}.footer-label{font-size:9px;letter-spacing:.04em}
+    }
+    @media(max-width:600px) and (max-height:720px){
+      header{padding:11px 0}.copy{padding-top:18px}.eyebrow{margin-bottom:9px}
+      .description{margin-top:11px}.principles{margin-top:13px}
+      .hero-art{width:min(100%,230px)}.launch{padding:12px 0 14px;gap:12px}.date{font-size:24px}
+      footer{padding:12px 0}
+    }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   </style>
 </head>
