@@ -174,9 +174,9 @@
       <section class="launch" aria-labelledby="launch-title">
         <div class="launch-info">
           <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span id="status" role="status">Launch countdown</span></p>
-          <h2 class="date" id="launch-title"><time datetime="2027-01-01T15:30:00Z">01 January 2027</time></h2>
-          <p class="caption">15:30 UTC · Target launch</p>
-          <p class="local" hidden id="local-time">Your local time: <time datetime="2027-01-01T15:30:00Z" id="local-date"></time></p>
+          <h2 class="date" id="launch-title"><time datetime="2027-01-01T16:30:00Z">01 January 2027</time></h2>
+          <p class="caption">16:30 UTC · Target launch</p>
+          <p class="local" hidden id="local-time">Your local time: <time datetime="2027-01-01T16:30:00Z" id="local-date"></time></p>
         </div>
         <div class="countdown" id="countdown" role="timer" aria-label="Time remaining until launch" aria-live="off">
           <div class="unit"><span class="number" id="days">--</span><span class="label">Days</span></div>
@@ -184,7 +184,7 @@
           <div class="unit"><span class="number" id="minutes">--</span><span class="label">Minutes</span></div>
           <div class="unit"><span class="number" id="seconds">--</span><span class="label">Seconds</span></div>
         </div>
-        <noscript><p class="local">The launch is scheduled for January 1, 2027 at 15:30 UTC. Enable JavaScript for the live countdown.</p></noscript>
+        <noscript><p class="local">The launch is scheduled for January 1, 2027 at 16:30 UTC. Enable JavaScript for the live countdown.</p></noscript>
       </section>
     </main>
     <footer>
@@ -194,7 +194,7 @@
   </div>
   <script>
     (() => {
-      const launch = Date.parse("2027-01-01T15:30:00Z");
+      const launch = Date.parse("2027-01-01T16:30:00Z");
       const fields = ["days", "hours", "minutes", "seconds"].map(id => document.getElementById(id));
       const local = document.getElementById("local-date");
       local.textContent = new Intl.DateTimeFormat(undefined, { month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short" }).format(new Date(launch));
